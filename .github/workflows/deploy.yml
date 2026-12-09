@@ -1,0 +1,49 @@
+name: Deploy Dashboard
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  SITE_DIR: site
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Required Files
+        run: |
+          for file in index.html styles.css app.js
+          do
+            if [ ! -s "$SITE_DIR/$file" ]; then
+              echo "$file missing or empty"
+              exit 1
+            fi
+          done
+
+      - name: Check Dashboard Heading
+        run: |
+          grep -q "Service Status Dashboard" $SITE_DIR/index.html || {
+            echo "Dashboard heading missing"
+            exit 1
+          }
+
+      - name: Check Form ID
+        run: |
+          grep -q 'id="incident-form"' $SITE_DIR/index.html || {
+            echo "incident-form not found"
+            exit 1
+          }
+
+      - name:
