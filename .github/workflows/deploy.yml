@@ -6,7 +6,7 @@ on:
       - main
 
 env:
-  SITE_DIR: site
+  SITE_DIR: .
 
 permissions:
   contents: read
@@ -53,7 +53,7 @@ jobs:
       - name: Upload Site Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .
 
   deploy:
     needs: validate
