@@ -24,7 +24,7 @@ jobs:
 
       - name: Check Required Files
         run: |
-          for file in index.html styles.css app.js
+          for file in index.html style.css app.js
           do
             if [ ! -s "$SITE_DIR/$file" ]; then
               echo "$file missing or empty"
